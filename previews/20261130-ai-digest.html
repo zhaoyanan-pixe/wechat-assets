@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>这周 AI 圈：新歌将近一半是 AI 做的，96% 一次都没人听【附 5 件事速览】 · 预览页</title>
+<style>
+  /* 仅本地预览用；复制进公众号的是 #article 的内联样式（已全部内联） */
+  body { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f5f6f8;">
+
+<div id="copybar" style="position:sticky;top:0;z-index:9;max-width:700px;margin:0 auto;padding:10px 18px;background:#0f172a;color:#e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:14px;border-radius:0 0 10px 10px;">
+  <span style="font-size:13px;line-height:20px;">复制后 → 公众号后台「新建图文」→ 光标点进正文区 → Ctrl+V</span>
+  <button id="btnCopy" style="flex:none;background:#2563eb;color:#fff;border:0;border-radius:8px;padding:8px 16px;font-size:14px;cursor:pointer;">📋 一键复制全文</button>
+</div>
+
+<!-- ============================================================
+  样式基准 v3.1（2026-09-27）：v3 基础上新增 小抄块 与 固定结尾块（签名+三连）；
+  v3 = 2026-09-24 从已发第 01 期反推微信「一键排版」归一标准；
+  改版式先改此基准并同步 SKILL.md「样式基准」节，改完必须跑自检）：
+    正文   17px / 行高 31px / rgba(0,0,0,0.9) / 段间距 24px
+    小标题 20px / #2B77BF / font-weight:500 / 居中 / 下间距 12px
+    提示块 白字 #FFFFFF / 底 #6BA0D2 / 内边距 14px 18px
+    小抄块 深字 rgba(0,0,0,0.9) / 底 #E8F1FA / 内边距 14px 18px（v3.1 新增）
+    图注   14px / rgba(0,0,0,0.3) / 居中
+    图片   宽 100% / 圆角 6px / 上下间距 17px
+    尾部   来源/互动/栏目说明：17px / 蓝字 #2B77BF
+    签名+三连行 = 尾部行样式；固定块逐字保留（v3.1 新增）
+    重点   <strong style="font-weight:500;">（不换色）
+  硬性规则（过微信「内容结构检测」；改完必须跑 scripts/wechat_struct_check.py）：
+    1. 行高一律 px，且同元素必须有显式 font-size；2. 不写 font-family；
+    3. text-align 只用 left/center/right；4. 样式全内联；图宽 ≤1080、单张 ≤2MB；
+    5. 图地址用 jsdelivr：https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/...
+  ============================================================ -->
+<div id="article" style="max-width:700px;margin:0 auto;background:#ffffff;padding:36px 40px;">
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">先看一个数字：43%。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">Tidal 说，过去 90 天分发到它平台上的曲目里，43% 被检测出是 AI 生成。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">更扎心的是下一句：这些歌里，96% 一次播放都没有。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">将近一半的供给，换不来一点收听。所以 Tidal 决定不陪玩了：12 月 9 日起开始删，预计清出 2,900 万首。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">这周五件事，基本都绕着「AI 的产出，已经比人能消化的多」转：</p>
+
+  <ul style="margin:0 0 24px;padding-left:22px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">
+    <li style="margin:6px 0;">音乐：43% 新歌是 AI，Tidal 下月清场</li>
+    <li style="margin:6px 0;">数学：AI 一周连交几道大题的证明，机器先认了</li>
+    <li style="margin:6px 0;">ChatGPT：聊天和工作合成一个额度池</li>
+    <li style="margin:6px 0;">摄影：纽约时报叫记者别升级 Photoshop 2027</li>
+    <li style="margin:6px 0;">Claude：对话里做的小工具，能装成桌面应用了</li>
+  </ul>
+
+  <p style="margin:28px 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">43% 是 AI，96% 没人听</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">Tidal 音乐负责人 Robert Andersen 在 X 上写得很直白：过去 90 天分发给 Tidal 的曲目，43% 被检测为 AI 生成，「得更狠一点了」。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">删的范围是「完全由 AI 生成」。AI 辅助、人仍是主要创作者的作品不在里头。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">清完之后，每天新投稿还会拒掉 8 万到 8.5 万首。</p>
+
+  <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261130-ai-digest/fig1-tidal-card.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
+
+  <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">自制数据卡：Tidal 的四个数字（来源：Tidal 音乐负责人 Robert Andersen 的 X 帖，11-24，经 Variety 报道）</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">不是 Tidal 一家在动。Spotify 今年从推荐里清掉 5,000 万首被标为 slop 或 spam 的曲目，之前还从曲库里删了 7,500 万首；Apple Music 开始给 AI 曲目打标。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">对做短视频、做号的人，这条信号很明确：靠 AI 批量铺歌蹭流量的路，正在被平台从分发端掐断。</p>
+
+  <p style="margin:28px 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">AI 把数学题交了，机器先认，人还没读懂</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">这一周 AI 交的「作业」，放在数学圈是地震级的。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">本周，OpenAI 和 Anthropic 几乎同时放出「VP ≠ VNP」的证明。这个猜想 1979 年提出，被看成通往 P ≠ NP 的一级台阶。OpenAI 那版额外附了 Lean 检查代码（Lean 是个证明助手，把证明写成代码，由机器一步步核对）。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">11 月 24 日，OpenAI 又发了一篇 111 页的论文，说矩阵乘法的指数正好是 9/4。用人话说：两个 n 阶的大矩阵相乘，至少要 n^2.25 量级的乘除法，不能再少。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">这个问题从 1969 年 Strassen 证明「比 n³ 快」开始，悬了快六十年，很多人猜答案会是 2。</p>
+
+  <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261130-ai-digest/fig2-math-repo.jpg" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
+
+  <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">OpenAI 数学预印本仓库：9/4 那篇论文挂在 preprints 目录下（来源：github.com/openai/math，实截于 2026-11-30）</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">谷歌那边，一个叫 Cogentic 的智能体框架（底层是 Gemini 4，全程没有人类干预）在 11 月 25 日一次放出 6 篇论文，其中一篇给了新的整数因式分解算法，把复杂度压到亚指数级。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">这里得泼盆冷水：不是「加密被破了」。谷歌那篇的常数大得离谱，现实里没法用，对现在的加密没有威胁。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">计算机科学家 Scott Aaronson 在博客里说，他「几乎确定」几家 AI 实验室手里压着密码学方面的重磅结果，但他不知道具体是什么。网上传的「因式分解进 P、RSA 已破」，是没有证实的传言。他原话写得很干脆：「A rumor is a rumor is a rumor.」</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">他另一句话，我觉得比所有传言都值得记住：他第一次从骨子里感觉到，P ≠ NP 的证明不远了。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">我的感受是：数学正在变成「AI 出成果、人类补解释」的行业。论文对不对，机器先认；人能不能读懂，是另一回事。</p>
+
+  <p style="margin:28px 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">ChatGPT 把两个入口合成一个，额度也合成一个</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">OpenAI 开始给小批 Pro 用户推新版界面：聊天（Chat）和工作（Work）合到一起，用量共用一个池子。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">官方发言人对 TechCrunch 的说法很谨慎：大多数人不会觉得有变化，但最重度的那一小部分用户会更早撞到上限。Instant 快模型仍然不限量，额度用完了还能接着用。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">12 月，这个改动会推给更多人。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">说白了，月费没降，能用的高级模型次数可能变少。Anthropic 9 月就把 Claude 和 Cowork 合到一个界面了，两家走的是同一条路。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">重度用户留个心眼：12 月之前看看自己的用量，别赶工时才发现额度没了。</p>
+
+  <p style="margin:28px 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">纽约时报：摄影记者别升级 Photoshop 2027</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">时报摄影部门给自由摄影师发了封邮件，要求为报社拍摄时不要用 Photoshop 2027（28.0.0 及之后的版本）。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">理由不是「修图不规范」，是这一版的新 AI 功能「会以用户察觉不到的方式」介入，可能让照片的元数据被标成「AI 生成」。</p>
+
+  <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261130-ai-digest/fig3-nyt-photoshop.jpg" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
+
+  <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">The Verge 报道页：时报要求摄影记者停用 Photoshop 2027（来源：The Verge，11-24，实截于 2026-11-30）</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">Adobe 从今年 8 月开始在软件里写 C2PA 标记（一种记录「这张图有没有经过 AI 生成或编辑」的内容凭证）。但哪些操作会触发标记，Adobe 没说清。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">时报发言人向 The Verge 确认了这项要求，Adobe 没回应追问。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">时报自己的规矩是：不修图，只做最小的色彩调整。可只要打开新版软件，标签就可能替它「认罪」。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">以后照片有没有被 AI 加工，不是摄影师说了算，是文件里一个字段说了算。</p>
+
+  <p style="margin:28px 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">Claude 里做的小工具，能装成桌面应用了</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">这条是这周最「今天就能用上」的。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">Claude 的 artifacts，一直是你让它做的小页面、小工具。11 月 24 日起，能点「Install as app」，在 Mac 或 Windows 上生成一个独立图标，双击开在自己的窗口里。</p>
+
+  <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261130-ai-digest/fig4-claude-app.jpg" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
+
+  <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">Anthropic 官方公告：artifacts 可以装成 Mac / Windows 应用（来源：claude.com，11-24，实截于 2026-11-30）</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">不用打包、不用签名、不用 API key，直接用你的 Claude 账号。所有套餐都是 beta。别人装你做的应用，用的是他自己的账号，消耗的是他自己的额度。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">限制也写清楚了：必须联网并保持登录才能打开；Docs、Slides、Sheets 这三类模板做出来的东西装不了；Linux 不支持。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">权限分三档，这点比功能本身重要：默认只有浏览器级；可以申请通知、全局快捷键这类；最高一档「完全访问电脑」能读写删你的文件，而且不用每次都问。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">完全访问只给自己做的应用，团队版限同事做的。Anthropic 明确说不审核应用，「只给你信得过的人做的应用开全权」。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">我的建议：先停在默认，需要什么再一项项给。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);background-color:#E8F1FA;line-height:31px;padding:14px 18px;"><strong style="font-weight:500;color:#22619F;">🧰 上手小抄</strong><br>① Claude 桌面端更新到最新版，让它做个 artifact，再点 Share → Install as app。<br>② 装完先看权限，默认只有浏览器级，别急着开「完全访问电脑」。<br>③ 提醒：应用要联网并保持登录才能开，Docs、Slides、Sheets 做出来的装不了。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:#2B77BF;line-height:31px;">本周报道与数据来源：Tidal 音乐负责人 Robert Andersen 的 X 帖（11-24）、Variety、The Verge、TechCrunch、OpenAI 数学预印本仓库（11-24）、谷歌 Cogentic 论文目录（11-25）、Scott Aaronson 博客（11-25）、Anthropic 官方产品公告（11-24）。数字截至 2026-11-30，链接见各图注与文末。</p>
+
+  <p style="margin:0 0 24px;font-size:17px;color:#2B77BF;line-height:31px;">互动：这五件事里，你最在意哪一条？评论区聊聊。</p>
+
+  <p style="margin:0 ;font-size:17px;color:#2B77BF;line-height:31px;">栏目说明：「外网速递」每周把外网的 AI 与科技动静拣几件讲清楚；「GitHub 发现」每天一个值得看的开源项目。</p>
+
+  <p style="margin:24px 0 0;font-size:17px;color:#2B77BF;line-height:31px;">我是青芽，每天帮你把 GitHub 和外网的好东西淘回来。我们下期见～</p>
+  <p style="margin:8px 0 0;font-size:17px;color:#2B77BF;line-height:31px;">觉得有用：点个赞、在看，转发给需要的朋友；想第一时间收到推送，可以加个星标⭐</p>
+
+</div>
+
+<script>
+/* ===== 净化复制机制（不要删改；改完必须重跑 wechat_struct_check.py） ===== */
+(function(){
+  var BLOCKS = ['p','div','section','h1','h2','h3','h4','h5','h6','li','td'];
+  var DROP_PROPS = ['font-family','box-sizing','orphans','widows','text-indent','word-spacing','-webkit-text-stroke','-webkit-text-size-adjust','white-space'];
+
+  function sanitizeStyle(styleText){
+    var keep = [];
+    styleText.split(';').forEach(function(part){
+      var i = part.indexOf(':');
+      if(i < 0) return;
+      var k = part.slice(0, i).trim().toLowerCase();
+      var v = part.slice(i + 1).trim();
+      if(!k || !v) return;
+      if(DROP_PROPS.indexOf(k) >= 0) return;
+      if(k === 'text-align' && /^(start|end)$/i.test(v)) v = 'left';
+      keep.push(k + ':' + v);
+    });
+    return keep.join(';');
+  }
+
+  window.__buildClean = function(){
+    var src = document.getElementById('article').cloneNode(true);
+
+    /* 1) 块级元素的直接文本子节点 → 包 <span leaf>（官方期望结构，绕开叠字误判分支） */
+    var all = [src].concat(Array.prototype.slice.call(src.querySelectorAll('*')));
+    all.forEach(function(el){
+      if(BLOCKS.indexOf(el.tagName.toLowerCase()) < 0) return;
+      var kids = Array.prototype.slice.call(el.childNodes);
+      kids.forEach(function(n){
+        if(n.nodeType === 3 && n.textContent.trim().length){
+          var sp = document.createElement('span');
+          sp.setAttribute('leaf', '');
+          n.parentNode.insertBefore(sp, n);
+          sp.appendChild(n);
+        }
+      });
+    });
+
+    /* 2) 净化：去 id/class/data-*，过滤敏感样式属性 */
+    all.forEach(function(el){
+      if(!el.removeAttribute) return;
+      el.removeAttribute('id');
+      el.removeAttribute('class');
+      Array.prototype.slice.call(el.attributes).forEach(function(a){
+        if(a.name.indexOf('data-') === 0 || a.name === 'draggable') el.removeAttribute(a.name);
+      });
+      var st = el.getAttribute('style');
+      if(st){
+        var s2 = sanitizeStyle(st);
+        if(s2) el.setAttribute('style', s2); else el.removeAttribute('style');
+      }
+    });
+
+    return src.innerHTML;
+  };
+
+  /* copy 事件接管：任何复制（Ctrl+A/C、按钮、右键）都输出净化版 HTML */
+  document.addEventListener('copy', function(e){
+    try{
+      var html = window.__buildClean();
+      if(e.clipboardData){
+        e.clipboardData.setData('text/html', html);
+        e.clipboardData.setData('text/plain', document.getElementById('article').innerText);
+        e.preventDefault();
+      }
+    }catch(err){ /* 出错则退回浏览器默认复制 */ }
+  });
+
+  document.getElementById('btnCopy').addEventListener('click', function(){
+    var art = document.getElementById('article');
+    var r = document.createRange();
+    r.selectNodeContents(art);
+    var s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+    try{ document.execCommand('copy'); }catch(e){}
+    var btn = document.getElementById('btnCopy');
+    btn.textContent = '✅ 已复制！去后台粘贴吧';
+    setTimeout(function(){ btn.textContent = '📋 一键复制全文'; }, 4000);
+  });
+})();
+</script>
+</body>
+</html>
