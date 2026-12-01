@@ -38,7 +38,7 @@
   <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261201-llm-asm/cover-v2.png" alt="" style="width:100%;border-radius:6px;display:block;margin:0 0 24px;">
 
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">先看一个数字：15,064。</p>
-  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">单位是字节。这是一个完整 AI 聊天程序的全部体积：分词、推理、采样、把字打在屏幕上，全在里头。没有 Linux 垫底，没有 C 语言运行库，一个依赖都没有。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">单位是字节。这是一个完整 AI 聊天程序的全部体积：分词、推理、采样、把字打在屏幕上，全在里头。没有 C 语言运行库，没有动态链接库，一个依赖都没有（这 15KB 的程序自己还跑在 Linux 上；能把 Linux 也甩掉的，是后面那个 27KB 的）。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">我盯着它看了半天，冒出来的第一个问题是：那模型呢？</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">答案没那么浪漫。模型另有 613.66 MiB（约 6.4 亿字节）。这个数先记住，后面要泼冷水。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">项目叫 llm.asm，作者 ID 是 alesha-pro。11 月 25 日建的仓库，到今天早上，4,198 颗星、638 个 fork、78 次提交（GitHub API，12 月 1 日 08:02 采集）。六天。</p>
@@ -74,7 +74,7 @@
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">它带的模型是 MiniCPM5-2B。让它写个游戏，它当场把机器码吐出来，直接在这台没有操作系统的机器上跑起来。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">Flappy Bird、打砖块、俄罗斯方块，都能玩。</p>
   <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261201-llm-asm/fig5-games.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
-  <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">官方截图：0-shot 现场生成的 Flappy Bird 与 Arkanoid，跑在一台没有硬盘的机器上（来源：仓库 06-zero-app-os/assets/）</p>
+  <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">官方截图：0-shot 现场生成的 Flappy Bird 与 Arkanoid，跑在一台零磁盘的虚拟机里（来源：仓库 06-zero-app-os/assets/）</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">更狠的是自愈：内核要是踩了空指针、撞上非法指令，它自己 0.3 秒打个补丁接着跑。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">顺手看个数字：同一个前缀的缓存加速 142.8 倍，13.3 秒降到 93 毫秒。</p>
   <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">快多少，要看跟谁比</p>
@@ -88,13 +88,13 @@
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">所以这不是「快好几倍」，是 18% 到 36% 之间，而且只在同一台机器、同一种量化的前提下。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">对手 llama.cpp 是写了多年、跨平台、显卡也认的老牌项目；他这个要 Linux x86-64，CPU 得带 AVX2 + FMA + F16C 这组加速指令，作者自己也没说这是替代品。</p>
   <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">值得抄的不是代码，是这三件事</p>
-  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">一，验证写在 README 里，不写感觉。64 个 token 里 64 个和 PyTorch 一模一样；梯度余弦相似度 1.0000000000；500 项状态逐位对齐、0 位误差。这种逐位对账的较真，比吹性能有说服力。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">一，验证写在 README 里，不写感觉。64 个输出 token，64 个和 PyTorch 一模一样；梯度余弦相似度 1.0000000000；500 项状态逐位对齐、0 位误差。这种逐位对账的较真，比吹性能有说服力。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">二，短板写在门口。要 Linux、要 AVX2（CPU 里的一组加速指令）、要自己下 613MB 权重，前三条他列在 README 开头，没藏；Windows 原生跑不了，只能走 WSL 或虚拟机（这条是按他的平台要求推的，他没写）。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">三，六个阶段层层加码，每一层都拿上一层的输出当基准。这不是炫技，是工程。</p>
   <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">说句实话</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">这个项目对普通人，没什么实际用途。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">它更像有人用乐高搭了一座能开门的城堡：你不会买回家住，但会想多看两眼。</p>
-  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">在 AI 越来越重、越来越依赖云的一年里，有人反着来，把几百兆的依赖删到零，让一台 2014 年的服务器开机 85 毫秒就开始说话。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">在 AI 越来越重、越来越依赖云的一年里，有人反着来，把上 GB 的依赖删到零，让一台 2014 年的服务器开机 85 毫秒就开始说话。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">这事儿本身，就挺提气的。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">15KB 装不下一个大脑，但装得下一种态度：能删的，全删了。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);background-color:#E8F1FA;line-height:31px;padding:14px 18px;"><strong style="font-weight:500;color:#22619F;">🧰 上手小抄</strong><br>① 想跑：一台 Linux（或 WSL2）的 x86-64 机器，CPU 要支持 AVX2，装 nasm 和 binutils，然后 make all。<br>② 最省事的入门是第三个子项目：33.9KB 的训练器不用下 613MB 权重，喂一段莎士比亚，400 步在作者机器上 35 秒跑完，终端里用盲文字符把损失曲线画出来。<br>③ 提醒：15KB 是程序，模型权重另算 613.66 MiB；「126.8 token/秒」是 47 核服务器跑出来的成绩，自己的笔记本别照这个数预期。</p>
