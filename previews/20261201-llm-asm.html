@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>15KB 的程序，开机就跟你聊天：他把整个 Linux 都删了【附上手小抄】 · 预览页</title>
+<title>15KB 的 AI 程序，27KB 就能开机聊天：他把 Linux 删干净了【附上手小抄】 · 预览页</title>
 <style>
   /* 仅本地预览用；复制进公众号的是 #article 的内联样式（已全部内联） */
   body { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
@@ -35,7 +35,7 @@
     5. 图地址用 jsdelivr：https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/...
   ============================================================ -->
 <div id="article" style="max-width:700px;margin:0 auto;background:#ffffff;padding:36px 40px;">
-  <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261201-llm-asm/cover.png" alt="" style="width:100%;border-radius:6px;display:block;margin:0 0 24px;">
+  <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261201-llm-asm/cover-v2.png" alt="" style="width:100%;border-radius:6px;display:block;margin:0 0 24px;">
 
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">先看一个数字：15,064。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">单位是字节。这是一个完整 AI 聊天程序的全部体积：分词、推理、采样、把字打在屏幕上，全在里头。没有 Linux 垫底，没有 C 语言运行库，一个依赖都没有。</p>
@@ -43,14 +43,14 @@
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">答案没那么浪漫。模型另有 613.66 MiB（约 6.4 亿字节）。这个数先记住，后面要泼冷水。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">项目叫 llm.asm，作者 ID 是 alesha-pro。11 月 25 日建的仓库，到今天早上，4,198 颗星、638 个 fork、78 次提交（GitHub API，12 月 1 日 08:02 采集）。六天。</p>
   <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261201-llm-asm/fig1-console.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
-  <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">官方截图：一台没有硬盘、没有操作系统的机器，开着一个黑窗口跟你聊 Qwen3-0.6B（来源：仓库 assets/baremetal-vga.png）</p>
+  <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">官方截图：一台没有硬盘的虚拟机（QEMU KVM 直接引导内核），开着一个黑窗口跟你聊 Qwen3-0.6B（来源：仓库 assets/baremetal-vga.png）</p>
   <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">他干的不是「优化」，是「删干净」</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">先说清楚汇编是什么。你平时写的代码，是让编译器替你翻译成 CPU 听得懂的指令；写汇编，就是跳过翻译，一个字一个字手写那些指令。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">好处是中间没有任何一层东西挡着，坏处是一个字符打错，程序当场崩。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">这件事他做了六遍。</p>
   <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261201-llm-asm/fig2-phases.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
   <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">六个子项目：从 15KB 的推理程序，到 113KB 的「零应用系统」（据仓库 README 整理）</p>
-  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">四个是纯汇编：15.1KB 的推理程序、27.2KB 能开机的系统、33.9KB 的训练器、113KB 的零应用系统。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">四个是纯汇编：15.1KB 的推理程序、27.2KB 能开机的系统、33.9KB 的训练器、113 KB（115,160 字节）的零应用系统。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">另外两个画风不同。一个是 75.4KB 的虚拟机监控器，跑在比系统内核还高一级的权限层（Ring -1），能在内核崩掉的瞬间打补丁；一个是 21.3KB 的 Linux 内核钩子，挂在系统的安全检查入口上，中位数 5.65 微秒过一次。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">仓库开头第一句写着：把 AI 放到它不该去的地方——裸机、Ring -1、内核。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">这句我信。</p>
@@ -60,14 +60,14 @@
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">这是整个项目最容易被误读的地方。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">15,064 字节是「翻译官」的体积；613.66 MiB 是「词典」。Qwen3-0.6B 这个 6 亿参数的小模型，压成 8 位之后，权重仍然要六百多兆。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">所以「15KB 跑大模型」这句，严格说是「15KB 的代码，跑一个 613MB 的小模型」。</p>
-  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">但换个角度看就有了意思：同一个模型，在普通电脑上跑，得先装 Python、装框架、装一堆轮子，几百兆起步；他这块只花 15KB，剩下的全是模型自己。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">但换个角度看就有了意思：同一个模型，在普通电脑上跑，得先装 Python、装框架、装一堆轮子，动辄上 GB；他这块只花 15KB，剩下的全是模型自己。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">省掉的不是模型，是所有中间商。</p>
   <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">真正让我坐直的：没有操作系统的聊天</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">第二个子项目只有 27,164 字节。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">它不是一个软件，是一个能开机的系统。开机之后没有桌面、没有文件夹、没有任何程序，屏幕上只有一个提示符：asm-llm&gt;</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">你打字，它回你。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">冷启动 74 到 94 毫秒，比手机亮屏还快，因为中间没有任何东西要加载。</p>
-  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">16 个虚拟 CPU 上，它一秒钟吐 134.9 个 token；塞进一台「零 GB 磁盘」的 Proxmox 虚拟机（2014 年的 Intel Xeon E5-2670 v3），也有 55.4。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">16 个虚拟 CPU 上，它一秒钟吐 134.9 个 token（token 可以粗略理解成小半个词）；塞进一台「零 GB 磁盘」的 Proxmox 虚拟机（2014 年的 Intel Xeon E5-2670 v3），也有 55.4。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">最硬的一条是：它和第一个子项目的输出逐字节相同，1 个 CPU 到 32 个 CPU 全都一样。</p>
   <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">更离谱的：它在裸机上现场写游戏</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">第六个子项目，113 KB、19,138 行手写汇编、0 行 C。</p>
@@ -84,12 +84,12 @@
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">1 线程：20.70 对 16.63 token/秒，快 24.5%。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">4 线程：69.24 对 51.08，快 35.6%。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">40 线程：125.86 对 105.08，快 19.8%。</p>
-  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">看出规律没有——线程越多，差距越小。四线程最占便宜，四十线程只剩两成。</p>
-  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">所以这不是「快好几倍」，是稳定快两成上下，而且只在同一台机器、同一种量化的前提下。</p>
-  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">对手 llama.cpp 是写了多年、跨平台、显卡也认的老牌项目；他这个只支持 Linux 加 AVX2 指令集，作者自己也没说这是替代品。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">看出规律没有——过了四线程，线程越多越接近两成。四线程最占便宜（35.6%），四十线程回落到 19.8%。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">所以这不是「快好几倍」，是 18% 到 36% 之间，而且只在同一台机器、同一种量化的前提下。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">对手 llama.cpp 是写了多年、跨平台、显卡也认的老牌项目；他这个要 Linux x86-64，CPU 得带 AVX2 + FMA + F16C 这组加速指令，作者自己也没说这是替代品。</p>
   <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">值得抄的不是代码，是这三件事</p>
-  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">一，验证写在 README 里，不写感觉。64 个 token 里 64 个和 PyTorch 一模一样；梯度余弦相似度 1.0000000000；500 个测试全部零误差。这种逐位对账的较真，比吹性能有说服力。</p>
-  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">二，短板写在门口。要 Linux、要 AVX2、要自己下 613MB 权重、Windows 上装不了（Win10 也不行，得进 WSL 或者虚拟机）。他一条条列着，没藏。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">一，验证写在 README 里，不写感觉。64 个 token 里 64 个和 PyTorch 一模一样；梯度余弦相似度 1.0000000000；500 项状态逐位对齐、0 位误差。这种逐位对账的较真，比吹性能有说服力。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">二，短板写在门口。要 Linux、要 AVX2（CPU 里的一组加速指令）、要自己下 613MB 权重，前三条他列在 README 开头，没藏；Windows 原生跑不了，只能走 WSL 或虚拟机（这条是按他的平台要求推的，他没写）。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">三，六个阶段层层加码，每一层都拿上一层的输出当基准。这不是炫技，是工程。</p>
   <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">说句实话</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">这个项目对普通人，没什么实际用途。</p>
