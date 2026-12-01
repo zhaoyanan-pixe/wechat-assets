@@ -48,7 +48,7 @@
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">先说清楚汇编是什么。你平时写的代码，是让编译器替你翻译成 CPU 听得懂的指令；写汇编，就是跳过翻译，一个字一个字手写那些指令。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">好处是中间没有任何一层东西挡着，坏处是一个字符打错，程序当场崩。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">这件事他做了六遍。</p>
-  <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261201-llm-asm/fig2-phases.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
+  <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261201-llm-asm/fig2-phases-v2.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
   <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">六个子项目：从 15KB 的推理程序，到 113KB 的「零应用系统」（据仓库 README 整理）</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">四个是纯汇编：15.1KB 的推理程序、27.2KB 能开机的系统、33.9KB 的训练器、113 KB（115,160 字节）的零应用系统。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">另外两个画风不同。一个是 75.4KB 的虚拟机监控器，跑在比系统内核还高一级的权限层（Ring -1），能在内核崩掉的瞬间打补丁；一个是 21.3KB 的 Linux 内核钩子，挂在系统的安全检查入口上，中位数 5.65 微秒过一次。</p>
