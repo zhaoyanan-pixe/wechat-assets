@@ -37,7 +37,7 @@
 <div id="article" style="max-width:700px;margin:0 auto;background:#ffffff;padding:36px 40px;">
   <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261202-stream-tube/cover.png" alt="" style="width:100%;border-radius:6px;display:block;margin:0 0 24px;">
 
-  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">昨天晚上想找个四十分钟的访谈看，浏览器里开着二十来个标签页。点开视频，先来一段 15 秒广告；拖到正题，主持人的口播又插进来："本视频由某某赞助。"</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">昨天晚上想找个四十分钟的访谈看，浏览器里开着二十来个标签页。点开视频，先来一段 15 秒广告；拖到正题，主持人的口播又插进来：“本视频由某某赞助。”</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">我顺手把网页关了。不是生气，是累。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">第二天在 GitHub 上翻到一个仓库，11 月 22 日才建。作者第一段话写得很直白：我只想在桌面上看 YouTube，不想一直开着浏览器标签，也不想被广告、自动连播的垃圾和赞助口播追着跑。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">到今天，十天，2,087 颗星。</p>
@@ -46,19 +46,19 @@
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">界面用 GPUI（Zed 编辑器那套界面框架，画面直接交给显卡画），视频走 libmpv（一个很能打的开源播放核心）。作者在 README 里解释了为什么不走现成路：要么是基于 Electron 的壳，本质还是塞了一整个网页进去；要么是网页前端，隔三差五被 YouTube 改坏。</p>
   <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261202-stream-tube/fig1-home.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
   <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">官方截图：首页信息流，左侧是订阅与分类，视频卡片上没有推广位（来源：仓库 docs/screenshots/home.png）</p>
-  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">写这篇之前我没装它，先把 README 从头到尾翻了一遍。原因很简单：一个宣称"什么都免费"的客户端，得先看它敢不敢写清楚自己不行的地方。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">写这篇之前我没装它，先把 README 从头到尾翻了一遍。原因很简单：一个宣称“什么都免费”的客户端，得先看它敢不敢写清楚自己不行的地方。</p>
   <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">广告为什么不出现</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">这是它最容易被误解的地方。</p>
-  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">它不是在"拦"广告，而是直接拿视频流播放，浏览器里那套广告请求、贴片、浮层根本没有发生。作者的写法是：广告不是被挡住的，是不存在于它的播放方式里。所以也不存在"拦截器被检测、失效、再换一个"的猫鼠游戏。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">它不是在“拦”广告，而是直接拿视频流播放，浏览器里那套广告请求、贴片、浮层根本没有发生。作者的写法是：广告不是被挡住的，是不存在于它的播放方式里。所以也不存在“拦截器被检测、失效、再换一个”的猫鼠游戏。</p>
   <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261202-stream-tube/fig5-path.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
   <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">两条路径：浏览器要先走广告这一环再播视频，它直接把视频流接进播放器（据 README 说明自制示意）</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">视频内部的赞助口播另外处理，用 SponsorBlock：自动跳过、先问你一句、只在进度条上标一段、完全不管，四档自己选。</p>
-  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">标题党和封面党也能治：DeArrow 会把夸张的标题和缩略图换成老实版本；Return YouTube Dislike 把点踩数显示回来。这三样平时得装三个浏览器插件，还经常一起失效。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">标题党和封面党也能治：DeArrow 会把夸张的标题和缩略图换成老实版本；Return YouTube Dislike 把点踩数显示回来。这三样平时得装三个浏览器插件，还时不时一起失灵。</p>
   <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261202-stream-tube/fig2-sponsorblock.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
   <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">官方截图：赞助段落与标题、封面替换的设置页，可以逐项开关（来源：仓库 docs/screenshots/sponsorblock.png）</p>
-  <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">会员才有的，它直接给</p>
+  <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">平时要开会员才有的，它自己实现了</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">无广告、后台播放、画中画、下载、增强码率，不用登录，也不用 Premium。</p>
-  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">细节堆得很足：直播带聊天、Shorts 竖屏自动接下一个、章节面板、字幕字体和背景可调、逐帧步进、一键截图，右键还有"给工程师看的数据"（当前分辨率、编码、丢帧、缓冲和网速，实时刷新）。21:9 带鱼屏能自动裁掉电影黑边。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">细节堆得很足：直播带聊天、Shorts 竖屏自动接下一个、章节面板、字幕字体和背景可调、逐帧步进、一键截图，右键还有“给工程师看的数据”（当前分辨率、编码、丢帧、缓冲和网速，实时刷新）。21:9 带鱼屏能自动裁掉电影黑边。</p>
   <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261202-stream-tube/fig4-live.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
   <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">官方截图：直播页，右侧是实时聊天（来源：仓库 docs/screenshots/live.png）</p>
   <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">中文界面和内置代理，这条最实在</p>
@@ -68,15 +68,15 @@
   <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">它现在还不行的地方</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">先把丑话说在前面。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">这是个早期 alpha，作者自己写着"expect rough edges"，别指望丝滑。十天下来，77 个 issue 还开着，另有 29 个 PR 挂着。改动快，毛病也不会少。</p>
-  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">macOS 版是非官方分支：作者没有 Mac，那个分支的打包是靠 AI 帮忙做的，没在真机上测过，README 直接写"风险自负"。Windows 是主平台，Linux 版算新，作者自己说测试得少。</p>
-  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">YouTube 有时会要求"确认你不是机器人"，登录之后它走电视端通道可以绕过去。想下高清视频要靠 yt-dlp 和 FFmpeg，好在应用内设置里能一键装；不装的话，只有内置下载器给的那几档。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">macOS 版是非官方分支：作者没有 Mac，那个分支的打包是靠 AI 帮忙做的，没在真机上测过，README 直接写“风险自负”。Windows 是主平台，Linux 版算新，作者自己说测试得少。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">YouTube 有时会要求“确认你不是机器人”，登录之后它走电视端通道可以绕过去。想下高清视频要靠 yt-dlp 和 FFmpeg，好在应用内设置里能一键装；不装的话，只有内置下载器给的那几档。</p>
   <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261202-stream-tube/fig3-numbers.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
   <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">十天的数字：20 个版本、3.46 万次下载，取自 GitHub API 与 Releases 页（2026-12-02 08:05）</p>
   <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">值不值得装</p>
-  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">我把它的取舍看明白了：它不想做万能播放器，只把"看 YouTube 时最烦的四件事"一次性拿掉，广告、赞助口播、标题党、点踩被藏，顺手把会员功能解了锁。</p>
-  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">代价是早期软件的毛糙，和"你得自己能连上 YouTube"这个前提。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">我把它的取舍看明白了：它不想做万能播放器，只把“看 YouTube 时最烦的四件事”一次性拿掉，广告、赞助口播、标题党、点踩被藏，顺手把这些功能做进客户端，不用开会员。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">代价是早期软件的毛糙，和“你得自己能连上 YouTube”这个前提。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">那天晚上我关掉的网页，到现在还没打开。但这台 Windows 上的浏览器标签，可能真的可以少开几个。</p>
-  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);background-color:#E8F1FA;line-height:31px;padding:14px 18px;"><strong style="font-weight:500;color:#22619F;">🧰 上手小抄</strong><br>① 装：Releases 页下 StreamTube-1.0.3-setup.exe（43.6MB），只装给当前用户、不弹管理员权限；不想装就下 zip 解压，双击 streamtube.exe。<br>② 先改两处：设置→通用→应用语言选简体中文；设置→网络填 HTTP 或 SOCKS 代理，播放和下载一起生效。<br>③ 提醒：早期 alpha，77 个 issue 未关；高清下载要 yt-dlp 和 FFmpeg（设置里能一键装）；macOS 别装非官方包。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);background-color:#E8F1FA;line-height:31px;padding:14px 18px;"><strong style="font-weight:500;color:#22619F;">🧰 上手小抄</strong><br>① 装：Releases 页下 StreamTube-1.0.3-setup.exe（43.6MB），只装给当前用户、不弹管理员权限；不想装就下 zip 解压，双击 streamtube.exe。<br>② 先改两处：设置→通用→应用语言选简体中文；再找到网络（Network）一栏，填 HTTP 或 SOCKS 代理，播放和下载一起生效。<br>③ 提醒：早期 alpha，77 个 issue 未关；高清下载要 yt-dlp 和 FFmpeg（设置里能一键装）；macOS 包是非官方的，作者没在真机测过，慎装。</p>
   <p style="margin:0 0 24px;font-size:17px;color:#2B77BF;line-height:31px;">项目地址：github.com/Avaneesh-Inamdar/Stream-Tube-Desktop（MIT，非 YouTube 或 Google 官方项目）</p>
   <p style="margin:0 0 24px;font-size:17px;color:#2B77BF;line-height:31px;">数据与素材来源：星标 2,087、fork 212、提交 363 次、未关 issue 77 个与 PR 29 个、版本 20 个、全部版本下载 34,591 次（GitHub API，2026-12-02 08:05 采集；仓库建于 2026-11-22）；43.6MB 为 v1.0.3 安装包大小；功能与限制转述仓库 README（2026-12-02 读取），非本号实测；fig1、fig2、fig4 为官方截图，fig3、fig5 据公开信息自制。</p>
   <p style="margin:0 0 24px;font-size:17px;color:#2B77BF;line-height:31px;">你会为了少看几段广告，装一个还在 alpha 的客户端吗？评论区聊聊。</p>
