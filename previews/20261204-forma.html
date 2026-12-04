@@ -40,7 +40,7 @@
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">昨晚我在自己这台 Windows 上，让一个 0.8MB 的文件画了个齿轮。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">它吐回来三样东西：一个模型文件、一张带光影的渲染图、一张标好尺寸的工程图。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">引擎自己报的耗时：91 毫秒。</p>
-  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">这个文件叫 Forma。北京时间 12 月 3 日凌晨刚开源，到今天早上 8 点，5,000 星。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">这个文件叫 Forma。北京时间 12 月 3 日凌晨刚开源，到今天早上 8 点，4,996 星。</p>
   <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261204-forma/fig1-gear-render.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
   <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">本机实测：齿轮模型，Windows 10 + Node 22 + forma 0.4.4，渲染耗时 91.09ms（无 GPU）</p>
   <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">它切的是 Blender 里最难给 AI 用的那一段</p>
@@ -58,17 +58,17 @@
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">AI 写错的机会少了很多。</p>
   <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">官方给的对比数字，确实好看</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">作者在 README 里放了一张表，拿不开界面、只跑脚本的 Blender（headless 模式）当基准。</p>
-  <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261204-forma/fig3-bench.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
-  <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">官方基准表数据自制：12 个模型、9 家模型厂商，作者自测（2026-12-04 读取）</p>
-  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">同一套 8 个模型，冷启动加导出从 1,306.8 毫秒压到 15.3 毫秒；12 个模型的完成 token 合计从 29.5 万降到 8.5 万；一次通过率 55.2% 对 67.2%，跑到第三次是 79.1% 对 95.5%。</p>
-  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">token 是 AI 的计费单位，也是它的「注意力」消耗。省下三倍，等于能多改几轮、少花几倍钱。</p>
+  <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261204-forma/fig3-bench-v2.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
+  <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">官方基准表数据自制：12 个 AI 大模型（来自 9 家 AI 公司），作者自测（2026-12-04 读取）</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">同一套 8 个零件，冷启动加导出从 1,306.8 毫秒压到 15.3 毫秒；12 个 AI 模型的完成 token 合计从 29.5 万降到 8.5 万；一次通过率 55.2% 对 67.2%，跑到第三次是 79.1% 对 95.5%。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">token 是 AI 的计费单位，也是它的「注意力」消耗。省到原来的不到三分之一，等于能多改几轮、少花几倍钱。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">不过这张表是作者自测，不是第三方评测：看趋势可以，别当审计报告。</p>
   <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">我跑了一次，它多送了我一张工程图</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">让我意外的不是速度，是它顺手出的那张图。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">同一段脚本加一个参数，就出了一张带尺寸标注的工程图，打印出来能当草图用。</p>
   <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261204-forma/fig2-blueprint.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
   <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">本机实测：同一段法兰盘脚本顺手出的工程图，带尺寸标注（SVG 转 PNG）</p>
-  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">命令就一行，第一次跑要等 41 秒下载，之后 0.1 秒。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">第一次跑要等 41 秒下载，之后 0.1 秒。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">不用装 Blender（953MB），不用显卡，一个 0.8MB 的 WebAssembly 文件，浏览器里都能跑。</p>
   <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">但它不是 Blender 的替代品</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">有三件事得先说清楚，免得你下载完骂我。</p>
@@ -82,11 +82,11 @@
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">这次的感觉不太一样：它不是让 AI 更像人，而是给 AI 换了套更顺手的工具。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">像一个木匠，你给他一把电锯，他干活快十倍；非让他用菜刀，再厉害也锯不直。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">Forma 干的就是这件事：把「菜刀」换成「电锯」。</p>
-  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">对普通人的意义在哪？以后想要个小零件、小摆件、给孩子做个小玩具，可能不用学三个月建模软件，一句话就行。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">以后想要个小零件、小摆件、给孩子的玩具，可能不用学三个月建模软件，一句话就行。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">至于这两天 5,000 星的热闹，先别急着当「年度神作」。开源圈的热度来得快，退得也快。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">三个月后它还活着、还在修 bug，那才是真东西。</p>
   <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);background-color:#E8F1FA;line-height:31px;padding:14px 18px;"><strong style="font-weight:500;color:#22619F;">🧰 上手小抄</strong><br>① 零安装：装好 Node，运行 npx -y forma-3d eval --out part.glb --render part.png part.forma，Windows、Mac、Linux 通用<br>② 先抄 README 里那个法兰盘脚本改尺寸，比从零写快得多<br>③ 要 3D 打印就写 units("mm")，导出用 .3mf 或 .stl；别指望它做曲面</p>
-  <p style="margin:0 0 24px;font-size:17px;color:#2B77BF;line-height:31px;">项目地址：github.com/wrong-nebula/forma（GPL-3.0，2026-12-02 开源）</p>
+  <p style="margin:0 0 24px;font-size:17px;color:#2B77BF;line-height:31px;">项目地址：github.com/wrong-nebula/forma（GPL-3.0，2026-12-02 18:09 UTC 开源，北京时间 12 月 3 日凌晨）</p>
   <p style="margin:0 0 24px;font-size:17px;color:#2B77BF;line-height:31px;">数据来源：仓库 README 与官方基准表（2026-12-04 08:05 读取，星数 4,996）；体积为 v0.4.4 的 WebAssembly 文件实测 806,458 字节；本机实测环境 Windows 10 + Node 22 + forma 0.4.4</p>
 
   <p style="margin:24px 0 0;font-size:17px;color:#2B77BF;line-height:31px;">我是青芽，每天帮你把 GitHub 和外网的好东西淘回来。我们下期见～</p>
