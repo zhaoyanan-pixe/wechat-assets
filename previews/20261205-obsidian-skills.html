@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 改完的笔记，双链全散了？Obsidian 官方发了 7 份说明书，5.6 万星【附上手小抄】 · 预览页</title>
+<style>
+  /* 仅本地预览用；复制进公众号的是 #article 的内联样式（已全部内联） */
+  body { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f5f6f8;">
+
+<div id="copybar" style="position:sticky;top:0;z-index:9;max-width:700px;margin:0 auto;padding:10px 18px;background:#0f172a;color:#e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:14px;border-radius:0 0 10px 10px;">
+  <span style="font-size:13px;line-height:20px;">复制后 → 公众号后台「新建图文」→ 光标点进正文区 → Ctrl+V</span>
+  <button id="btnCopy" style="flex:none;background:#2563eb;color:#fff;border:0;border-radius:8px;padding:8px 16px;font-size:14px;cursor:pointer;">📋 一键复制全文</button>
+</div>
+
+<!-- ============================================================
+  样式基准 v3.1（2026-09-27）：v3 基础上新增 小抄块 与 固定结尾块（签名+三连）；
+  v3 = 2026-09-24 从已发第 01 期反推微信「一键排版」归一标准；
+  改版式先改此基准并同步 SKILL.md「样式基准」节，改完必须跑自检）：
+    正文   17px / 行高 31px / rgba(0,0,0,0.9) / 段间距 24px
+    小标题 20px / #2B77BF / font-weight:500 / 居中 / 下间距 12px
+    提示块 白字 #FFFFFF / 底 #6BA0D2 / 内边距 14px 18px
+    小抄块 深字 rgba(0,0,0,0.9) / 底 #E8F1FA / 内边距 14px 18px（v3.1 新增）
+    图注   14px / rgba(0,0,0,0.3) / 居中
+    图片   宽 100% / 圆角 6px / 上下间距 17px
+    尾部   来源/互动/栏目说明：17px / 蓝字 #2B77BF
+    签名+三连行 = 尾部行样式；固定块逐字保留（v3.1 新增）
+    重点   <strong style="font-weight:500;">（不换色）
+  硬性规则（过微信「内容结构检测」；改完必须跑 scripts/wechat_struct_check.py）：
+    1. 行高一律 px，且同元素必须有显式 font-size；2. 不写 font-family；
+    3. text-align 只用 left/center/right；4. 样式全内联；图宽 ≤1080、单张 ≤2MB；
+    5. 图地址用 jsdelivr：https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/...
+  ============================================================ -->
+<div id="article" style="max-width:700px;margin:0 auto;background:#ffffff;padding:36px 40px;">
+  <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261205-obsidian-skills/cover.png" alt="" style="width:100%;border-radius:6px;display:block;margin:0 0 24px;">
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">不知道你有没有干过这种事：把一篇笔记复制给 AI，让它改改格式，再粘回 Obsidian。改完一看，双链全散了，标签跑进正文，开头那几行属性变成了普通文字。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">不是 AI 不行。是 Obsidian 有自己的语法：[[双链]]、![[嵌入]]、&gt; [!note] 这种标注、.base 数据库、.canvas 画布。它没学过，只能猜。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">这几天 GitHub 上被顶起来的项目里，有个名字很显眼：<strong style="font-weight:500;">obsidianmd/obsidian-skills</strong>，5.6 万星。Obsidian 官方亲自给 AI 写了 7 份说明书。</p>
+  <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261205-obsidian-skills/fig1-repo.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
+  <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">GitHub 仓库页实截（github.com/obsidianmd/obsidian-skills，2026-12-05 08:06）</p>
+  <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">先说清楚，它不是 Obsidian 插件</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">名字容易误会。装进 Obsidian 的才叫插件，这个不是。它是给 AI 助手用的技能包，官方文档叫「连接器」（Connectors）：教 Claude、ChatGPT、Codex、Cursor、GitHub Copilot、Grok、Hermes、Kiro、Muse、OpenCode 这些助手，怎么在你的笔记库里干活。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">换句话说，笔记还是你电脑上的 Markdown 文件。AI 只是终于看懂了它们的格式，知道该往哪儿写。</p>
+  <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261205-obsidian-skills/fig2-docs.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
+  <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">Obsidian 官方中文文档「连接器」页实截（obsidian.md/zh/help/skills，08:07）</p>
+  <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">7 份说明书，各管一件事</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">我一份份看了。不是凑数的清单，是把 Obsidian 的几套格式拆开讲。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;"><strong style="font-weight:500;">写笔记</strong>那份叫 obsidian-markdown。双链怎么写、别名怎么显示、表格里的竖线怎么转义、属性放哪、标注用哪种。全是最容易写错的地方。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;"><strong style="font-weight:500;">建数据库</strong>那份叫 obsidian-bases。Bases 是 Obsidian 自带的功能，中文界面叫「数据库」；.base 文件本质是一段 YAML。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">它能筛选、算公式、做汇总，视图有表格、卡片、列表、地图、看板 5 种。你可以让它把带某个标签的笔记拉成一个看板。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">比如你说「把带 #读书 标签的笔记按评分排个序」，它就知道该写 .base，而不是给你一张普通表格。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;"><strong style="font-weight:500;">画白板</strong>那份叫 json-canvas。.canvas 用的是开放的 JSON Canvas 1.0 格式，节点、连线、分组都能生成。让它把一堆散笔记画成一张思维导图，以前得手动拖半小时。</p>
+  <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261205-obsidian-skills/fig4-skills.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
+  <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">按仓库 README「Skills」表与官方中文文档「包含的技能」整理</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">剩下四份更偏干活：</p>
+  <ul style="margin:0 0 24px;padding-left:22px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">
+    <li style="margin:6px 0;"><strong style="font-weight:500;">obsidian-cli</strong>：从命令行操控正在运行的 Obsidian，搜索、读、建笔记、管任务都行；开发者还能重载插件、跑 JS、截图、查 DOM。</li>
+    <li style="margin:6px 0;"><strong style="font-weight:500;">obsidian-headless</strong>：没有桌面应用也能同步和发布，跑在服务器或 CI 上。</li>
+    <li style="margin:6px 0;"><strong style="font-weight:500;">defuddle</strong>：把网页正文提成干净 Markdown，Obsidian 的网页剪藏用的就是它。</li>
+    <li style="margin:6px 0;"><strong style="font-weight:500;">knap</strong>：拿 JSON 或 CSV 套模板，批量生成笔记。</li>
+  </ul>
+  <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">官方下场，意义不太一样</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">这类技能包今年不少，Google、Meta、Chrome 团队都在发。但笔记软件自己出面，把格式、命令行、同步发布一次写全的，不多。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">对普通用户最实际的一点：不用把整个笔记库上传到哪个云。文件还在本地，AI 通过你给的权限去读写。官方文档特意写了，连接器本身不会发送任何东西。</p>
+  <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261205-obsidian-skills/fig3-data.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
+  <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">据 GitHub API 数据自制（2026-12-05 08:05 实取）；星数随时间变动</p>
+  <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">三盆冷水，先泼为敬</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">第一，它不是装上就灵。想用 obsidian-cli 那份，得是 Obsidian 1.12 以上的安装器，在设置里打开「命令行界面」，而且 App 得开着。手机上不行。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">第二，同步和发布要钱。Obsidian Sync 和 Publish 都是订阅服务，Headless 还在公测。免费的是这 7 份说明书，不是 Obsidian 的服务。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">第三，隐私的边界在模型那边。连接器自己不发送数据，但 AI 读到的笔记会进对话，交给背后的模型处理。库里全是敏感内容的，先想清楚接哪家。</p>
+  <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261205-obsidian-skills/fig5-limits.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
+  <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">按官方文档「要求」「隐私」两节整理</p>
+  <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">一句实话</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">它教的是「怎么操作」，不负责「整理得好不好」。你的库本来就没结构，AI 进来也只是把一堆散笔记换个地方堆着。工具能替你动手，替不了你决定怎么归类。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">装好之后也别急着让它大改。先读一篇、改一篇，看看双链有没有用对；对了再放开手脚。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);background-color:#E8F1FA;line-height:31px;padding:14px 18px;"><strong style="font-weight:500;color:#22619F;">🧰 上手小抄</strong><br>① 装：Hermes 用 hermes plugins install obsidian；Claude Code 用 claude plugin install obsidian@obsidian-skills；其他客户端用 npx skills add https://github.com/obsidianmd/obsidian-skills<br>② 先试：让它把某个文件夹里带 #待办 的笔记汇总成一个看板视图，或把一份 CSV 按模板生成多篇笔记<br>③ 提醒：CLI 要 Obsidian 1.12+ 并开着 App；同步/发布是订阅服务；敏感笔记先别接云端模型</p>
+  <p style="margin:0 0 24px;font-size:17px;color:#2B77BF;line-height:31px;">项目地址：github.com/obsidianmd/obsidian-skills（MIT）</p>
+  <p style="margin:0 0 24px;font-size:17px;color:#2B77BF;line-height:31px;">数据与素材来源：GitHub API 2026-12-05 08:05 实取（56,252 星 / 3,969 fork / 5 个 Release，最新 1.2.3 发布于 2026-11-25；建仓 2026-01-02）；技能与安装方式引自仓库 README 及 Obsidian 官方中文文档「连接器」「Obsidian CLI」。fig1 为仓库页实截、fig2 为官方文档页实截；fig3 据 API 数据自制，fig4 按 README 技能表整理，fig5 按官方文档整理。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:#2B77BF;line-height:31px;">你的笔记库，愿意让 AI 直接改吗？评论区聊聊。</p>
+  <p style="margin:0;font-size:17px;color:#2B77BF;line-height:31px;">每天挑一个值得看的开源项目，讲清楚它能干什么、坑在哪。</p>
+  <p style="margin:24px 0 0;font-size:17px;color:#2B77BF;line-height:31px;">我是青芽，每天帮你把 GitHub 和外网的好东西淘回来。我们下期见～</p>
+  <p style="margin:8px 0 0;font-size:17px;color:#2B77BF;line-height:31px;">觉得有用：点个赞、在看，转发给需要的朋友；想第一时间收到推送，可以加个星标⭐</p>
+</div>
+
+<script>
+/* ===== 净化复制机制（不要删改；改完必须重跑 wechat_struct_check.py） ===== */
+(function(){
+  var BLOCKS = ['p','div','section','h1','h2','h3','h4','h5','h6','li','td'];
+  var DROP_PROPS = ['font-family','box-sizing','orphans','widows','text-indent','word-spacing','-webkit-text-stroke','-webkit-text-size-adjust','white-space'];
+
+  function sanitizeStyle(styleText){
+    var keep = [];
+    styleText.split(';').forEach(function(part){
+      var i = part.indexOf(':');
+      if(i < 0) return;
+      var k = part.slice(0, i).trim().toLowerCase();
+      var v = part.slice(i + 1).trim();
+      if(!k || !v) return;
+      if(DROP_PROPS.indexOf(k) >= 0) return;
+      if(k === 'text-align' && /^(start|end)$/i.test(v)) v = 'left';
+      keep.push(k + ':' + v);
+    });
+    return keep.join(';');
+  }
+
+  window.__buildClean = function(){
+    var src = document.getElementById('article').cloneNode(true);
+
+    /* 1) 块级元素的直接文本子节点 → 包 <span leaf>（官方期望结构，绕开叠字误判分支） */
+    var all = [src].concat(Array.prototype.slice.call(src.querySelectorAll('*')));
+    all.forEach(function(el){
+      if(BLOCKS.indexOf(el.tagName.toLowerCase()) < 0) return;
+      var kids = Array.prototype.slice.call(el.childNodes);
+      kids.forEach(function(n){
+        if(n.nodeType === 3 && n.textContent.trim().length){
+          var sp = document.createElement('span');
+          sp.setAttribute('leaf', '');
+          n.parentNode.insertBefore(sp, n);
+          sp.appendChild(n);
+        }
+      });
+    });
+
+    /* 2) 净化：去 id/class/data-*，过滤敏感样式属性 */
+    all.forEach(function(el){
+      if(!el.removeAttribute) return;
+      el.removeAttribute('id');
+      el.removeAttribute('class');
+      Array.prototype.slice.call(el.attributes).forEach(function(a){
+        if(a.name.indexOf('data-') === 0 || a.name === 'draggable') el.removeAttribute(a.name);
+      });
+      var st = el.getAttribute('style');
+      if(st){
+        var s2 = sanitizeStyle(st);
+        if(s2) el.setAttribute('style', s2); else el.removeAttribute('style');
+      }
+    });
+
+    return src.innerHTML;
+  };
+
+  /* copy 事件接管：任何复制（Ctrl+A/C、按钮、右键）都输出净化版 HTML */
+  document.addEventListener('copy', function(e){
+    try{
+      var html = window.__buildClean();
+      if(e.clipboardData){
+        e.clipboardData.setData('text/html', html);
+        e.clipboardData.setData('text/plain', document.getElementById('article').innerText);
+        e.preventDefault();
+      }
+    }catch(err){ /* 出错则退回浏览器默认复制 */ }
+  });
+
+  document.getElementById('btnCopy').addEventListener('click', function(){
+    var art = document.getElementById('article');
+    var r = document.createRange();
+    r.selectNodeContents(art);
+    var s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+    try{ document.execCommand('copy'); }catch(e){}
+    var btn = document.getElementById('btnCopy');
+    btn.textContent = '✅ 已复制！去后台粘贴吧';
+    setTimeout(function(){ btn.textContent = '📋 一键复制全文'; }, 4000);
+  });
+})();
+</script>
+</body>
+</html>
