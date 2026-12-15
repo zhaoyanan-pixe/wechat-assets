@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 说了一大段，你还是没懂？11 万星的开源技能，把答案画成一页能点的图【附上手小抄】 · 预览页</title>
+<style>
+  /* 仅本地预览用；复制进公众号的是 #article 的内联样式（已全部内联） */
+  body { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f5f6f8;">
+
+<div id="copybar" style="position:sticky;top:0;z-index:9;max-width:700px;margin:0 auto;padding:10px 18px;background:#0f172a;color:#e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:14px;border-radius:0 0 10px 10px;">
+  <span style="font-size:13px;line-height:20px;">复制后 → 公众号后台「新建图文」→ 光标点进正文区 → Ctrl+V</span>
+  <button id="btnCopy" style="flex:none;background:#2563eb;color:#fff;border:0;border-radius:8px;padding:8px 16px;font-size:14px;cursor:pointer;">📋 一键复制全文</button>
+</div>
+
+<!-- ============================================================
+  样式基准 v3.1（2026-09-27）：v3 基础上新增 小抄块 与 固定结尾块（签名+三连）；
+  v3 = 2026-09-24 从已发第 01 期反推微信「一键排版」归一标准；
+  改版式先改此基准并同步 SKILL.md「样式基准」节，改完必须跑自检）：
+    正文   17px / 行高 31px / rgba(0,0,0,0.9) / 段间距 24px
+    小标题 20px / #2B77BF / font-weight:500 / 居中 / 下间距 12px
+    提示块 白字 #FFFFFF / 底 #6BA0D2 / 内边距 14px 18px
+    小抄块 深字 rgba(0,0,0,0.9) / 底 #E8F1FA / 内边距 14px 18px（v3.1 新增）
+    图注   14px / rgba(0,0,0,0.3) / 居中
+    图片   宽 100% / 圆角 6px / 上下间距 17px
+    尾部   来源/互动/栏目说明：17px / 蓝字 #2B77BF
+    签名+三连行 = 尾部行样式；固定块逐字保留（v3.1 新增）
+    重点   <strong style="font-weight:500;">（不换色）
+  硬性规则（过微信「内容结构检测」；改完必须跑 scripts/wechat_struct_check.py）：
+    1. 行高一律 px，且同元素必须有显式 font-size；2. 不写 font-family；
+    3. text-align 只用 left/center/right；4. 样式全内联；图宽 ≤1080、单张 ≤2MB；
+    5. 图地址用 jsdelivr：https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/...
+  ============================================================ -->
+<div id="article" style="max-width:700px;margin:0 auto;background:#ffffff;padding:36px 40px;">
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">你有没有过这种时刻：问 AI 一个有点绕的问题，它回你一大段，每句都对，连起来就是没懂。翻到第三段，前面说啥已经忘了。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">这周在 GitHub 上翻到一个专门治这个的项目，叫 <strong style="font-weight:500;">Archify</strong>，11 万星。它不让 AI 多说，让它画。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">它不是聊天软件，也不是又一个在线画图站。它是装在你 AI 编程助手里的一个「技能」：给 Claude Code、Codex、Cursor、OpenCode、GitHub Copilot 这些工具装上以后，你用一句大白话描述，它交给你一张能点、能搜、能一层层钻进去的图，或者一页「讲清楚」的答案。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">装法也省事。把这句话发给你在用的 AI 工具，它自己就去读说明、自己装好：</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">「Install Archify for me by reading https://raw.githubusercontent.com/tt-a1i/archify/main/llms.txt」</p>
+  <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">一页「讲清楚」的答案，长什么样</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">官方有个中文例子我很喜欢：一个接口的 P99 延迟（最慢的那 1% 请求的耗时）从 80 毫秒涨到 600 毫秒，平均值却几乎没动。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">它先给结论：不是所有人都慢了，是少数请求变慢；然后一屏一个问题地拆——为什么平均值没动、按什么顺序排查。图和步骤左右并排，你读到哪一步，图上就亮哪一块。</p>
+  <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261215-archify/fig1-explainer.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
+  <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">官方示例截图：一页式解答「P99 从 80 ms 涨到 600 ms，平均值几乎没变」（来源：仓库 docs/assets/explainer-p99-zh.png）</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">每条结论后面带编号来源，仓库里的代码会钉到具体哪次提交。成品就是一个 HTML 文件，四种样式、深浅两套，能导出长图，也能打印成 PDF。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">发给别人，对方不用装任何东西，点开就能玩。</p>
+  <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">我拿它跑了张假期表</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">我把它仓库拉下来，用自带的官方中文示例试了一下：《2026 年剩余假期安排》。一条命令，出来一张图：时间线上标着中秋 3 天、国庆 7 天；往下还有个补班节点，写着 10 月 10 日（周六）。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">哪几天放、哪天要补，一眼看完。点节点能看详情，深色浅色随手换。</p>
+  <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261215-archify/fig2-holiday-local.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
+  <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">本机实测：用仓库自带的中文示例《2026 年剩余假期安排》渲染出来的图（2026-12-15 08:04）</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">它默认自带 10 种图：架构、流程、时序、数据流、生命周期、数据库表关系（ERD）、类图、树状图、时间线、瀑布图。</p>
+  <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261215-archify/fig3-architecture.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
+  <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">官方示例：一张系统架构图（来源：仓库 docs/assets/archify-architecture.png）</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">还能给一张图加一条「导览」路线，一路讲、一路高亮，录成 1080p、60 帧的视频。它也会给代码仓库做「体检」：依赖成环、耦合过紧的模块，直接标在图上（支持 JS/TS、Python、Java、Go、Rust、C、C++）。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">社区里早有人玩出了别的花样。有人拿上海 CityWalk 攻略做了四天行程：D1 到 D4 切换路线，点一个地点，直接跳去高德地图、小红书、大众点评。</p>
+  <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261215-archify/fig4-citywalk.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
+  <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">社区作品：上海 City Walk 四天动线图（来源：仓库 docs/assets/community/shanghai-citywalk.png）</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">还有人拿它做第一次租房清单、合同审查、故障复盘。官方说，没有代码仓库也行，从一句话开始。</p>
+  <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">11 万星，三个月前还是 3 万</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">仓库是 4 月建的。9 月 1 日，作者晒出一张截图：它登上 GitHub 趋势周榜（所有语言）第一。那天量子位报道时它 3.14 万星，现在 11 万。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">我们 12-13 自己统计的那份周榜里，它一周涨了 5,224 星，排第 8（不是 GitHub 官方榜单）。</p>
+  <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261215-archify/fig5-data.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
+  <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">据 GitHub API 与仓库 README 自制（2026-12-15 08:08 实取）；「一周新增」为本号周榜口径，星数随时间变动</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">量子位那篇还写了一段作者的故事：专科出身，以专升本第一名的成绩考进重庆邮电大学；投大厂时，因为「专升本」这三个字被卡了好几回。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">后来在 Manus 前 COO 的鼓励下做开源，这个项目成了他的第二份简历。比起 11 万星，这段更让我觉得：作品本身就是证明。</p>
+  <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">三盆冷水</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">第一，它不是给「只聊天」的人准备的。你得有一个会读写你电脑文件的 AI 编程助手（Claude Code、Codex、Cursor 这类），它才转得起来。这些工具本身的额度，得你自己掏。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">第二，费 token。量子位引的读者反馈说：节点详情字偏小、用没有视觉能力的模型时不太顺、烧额度挺狠。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">第三，别把它当「真相机」。官方文档自己说，图上的连线是「作者写上去的关系」，不代表线上真的互相影响；它也不是实时监控。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">结果准不准，取决于代码、你的描述和模型。仓库里还开着 187 个 issue、200 个 PR，更新很勤（31 个版本，最新 12 月 6 日），离「装上就省心」还有段距离。</p>
+  <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">最后</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">我们太习惯让 AI「多说点」了：说得长显得认真，说得专业显得可靠。可要真正搞懂一件事，一张能点开的图，往往比一大段字管用。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">下次它又开始写小作文，你可以丢一句过去：「用 Archify，做成一页。」</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);background-color:#E8F1FA;line-height:31px;padding:14px 18px;"><strong style="font-weight:500;color:#22619F;">🧰 上手小抄</strong><br>① 装：在你用的 AI 编程助手里发一句「Install Archify for me by reading https://raw.githubusercontent.com/tt-a1i/archify/main/llms.txt」（需 Claude Code / Codex / Cursor / OpenCode / GitHub Copilot 等）<br>② 先试：说「用 Archify 一页回答：……」或「用 Archify 画：A → B → C」；想先看效果，去 archify.si/gallery 点现成的<br>③ 提醒：它花的是你自己 AI 工具的额度；成品是一个 HTML 文件，发给别人也能点开</p>
+  <p style="margin:0 0 24px;font-size:17px;color:#2B77BF;line-height:31px;">项目地址：github.com/tt-a1i/archify（Apache-2.0）</p>
+  <p style="margin:0 0 24px;font-size:17px;color:#2B77BF;line-height:31px;">数据与素材来源：GitHub API 2026-12-15 08:08 实取：110,329 星 / 7,612 fork / 31 个 Release（最新 v3.3.5，2026-12-06）/ 187 个 issue、200 个 PR 开着（搜索接口分取）；建仓 2026-04-15（UTC）。「一周 +5,224 星、第 8」来自本号周榜（小哨 12-13 统计，非 GitHub 官方榜单）；「200K+ 安装」是 README 的 skills.sh 徽章；「3.14 万星」出自量子位 2026-09-01 报道；「趋势周榜全语言第一」出自作者 2026-09-01 晒的榜单截图。「10 种图型」「4 种样式」「1080p、60fps 视频」「体检支持 JS/TS、Python、Java、Go、Rust、C、C++」引自仓库 README 与中文 README。fig1、fig3 为官方示例图，fig4 为官方社区作品图（来源：仓库 docs/assets/）；fig2 为本机 2026-12-15 实跑渲染截图；fig5 据 GitHub 数据自制。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:#2B77BF;line-height:31px;">你最想让 AI 把什么东西画成一页？评论区聊聊。</p>
+  <p style="margin:0;font-size:17px;color:#2B77BF;line-height:31px;">每天挑一个值得看的开源项目，讲清楚它能干什么、坑在哪。</p>
+  <p style="margin:24px 0 0;font-size:17px;color:#2B77BF;line-height:31px;">我是青芽，每天帮你把 GitHub 和外网的好东西淘回来。我们下期见～</p>
+  <p style="margin:8px 0 0;font-size:17px;color:#2B77BF;line-height:31px;">觉得有用：点个赞、在看，转发给需要的朋友；想第一时间收到推送，可以加个星标⭐</p>
+</div>
+
+<script>
+/* ===== 净化复制机制（不要删改；改完必须重跑 wechat_struct_check.py） ===== */
+(function(){
+  var BLOCKS = ['p','div','section','h1','h2','h3','h4','h5','h6','li','td'];
+  var DROP_PROPS = ['font-family','box-sizing','orphans','widows','text-indent','word-spacing','-webkit-text-stroke','-webkit-text-size-adjust','white-space'];
+
+  function sanitizeStyle(styleText){
+    var keep = [];
+    styleText.split(';').forEach(function(part){
+      var i = part.indexOf(':');
+      if(i < 0) return;
+      var k = part.slice(0, i).trim().toLowerCase();
+      var v = part.slice(i + 1).trim();
+      if(!k || !v) return;
+      if(DROP_PROPS.indexOf(k) >= 0) return;
+      if(k === 'text-align' && /^(start|end)$/i.test(v)) v = 'left';
+      keep.push(k + ':' + v);
+    });
+    return keep.join(';');
+  }
+
+  window.__buildClean = function(){
+    var src = document.getElementById('article').cloneNode(true);
+
+    /* 1) 块级元素的直接文本子节点 → 包 <span leaf>（官方期望结构，绕开叠字误判分支） */
+    var all = [src].concat(Array.prototype.slice.call(src.querySelectorAll('*')));
+    all.forEach(function(el){
+      if(BLOCKS.indexOf(el.tagName.toLowerCase()) < 0) return;
+      var kids = Array.prototype.slice.call(el.childNodes);
+      kids.forEach(function(n){
+        if(n.nodeType === 3 && n.textContent.trim().length){
+          var sp = document.createElement('span');
+          sp.setAttribute('leaf', '');
+          n.parentNode.insertBefore(sp, n);
+          sp.appendChild(n);
+        }
+      });
+    });
+
+    /* 2) 净化：去 id/class/data-*，过滤敏感样式属性 */
+    all.forEach(function(el){
+      if(!el.removeAttribute) return;
+      el.removeAttribute('id');
+      el.removeAttribute('class');
+      Array.prototype.slice.call(el.attributes).forEach(function(a){
+        if(a.name.indexOf('data-') === 0 || a.name === 'draggable') el.removeAttribute(a.name);
+      });
+      var st = el.getAttribute('style');
+      if(st){
+        var s2 = sanitizeStyle(st);
+        if(s2) el.setAttribute('style', s2); else el.removeAttribute('style');
+      }
+    });
+
+    return src.innerHTML;
+  };
+
+  /* copy 事件接管：任何复制（Ctrl+A/C、按钮、右键）都输出净化版 HTML */
+  document.addEventListener('copy', function(e){
+    try{
+      var html = window.__buildClean();
+      if(e.clipboardData){
+        e.clipboardData.setData('text/html', html);
+        e.clipboardData.setData('text/plain', document.getElementById('article').innerText);
+        e.preventDefault();
+      }
+    }catch(err){ /* 出错则退回浏览器默认复制 */ }
+  });
+
+  document.getElementById('btnCopy').addEventListener('click', function(){
+    var art = document.getElementById('article');
+    var r = document.createRange();
+    r.selectNodeContents(art);
+    var s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+    try{ document.execCommand('copy'); }catch(e){}
+    var btn = document.getElementById('btnCopy');
+    btn.textContent = '✅ 已复制！去后台粘贴吧';
+    setTimeout(function(){ btn.textContent = '📋 一键复制全文'; }, 4000);
+  });
+})();
+</script>
+</body>
+</html>
