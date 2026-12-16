@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>显卡只有 12GB，却跑起了 350 亿参数的大模型：2 万星的开源引擎，把内存和硬盘都算成显存【附上手小抄】 · 预览页</title>
+<style>
+  /* 仅本地预览用；复制进公众号的是 #article 的内联样式（已全部内联） */
+  body { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f5f6f8;">
+
+<div id="copybar" style="position:sticky;top:0;z-index:9;max-width:700px;margin:0 auto;padding:10px 18px;background:#0f172a;color:#e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:14px;border-radius:0 0 10px 10px;">
+  <span style="font-size:13px;line-height:20px;">复制后 → 公众号后台「新建图文」→ 光标点进正文区 → Ctrl+V</span>
+  <button id="btnCopy" style="flex:none;background:#2563eb;color:#fff;border:0;border-radius:8px;padding:8px 16px;font-size:14px;cursor:pointer;">📋 一键复制全文</button>
+</div>
+
+<!-- ============================================================
+  样式基准 v3.1（2026-09-27）：v3 基础上新增 小抄块 与 固定结尾块（签名+三连）；
+  v3 = 2026-09-24 从已发第 01 期反推微信「一键排版」归一标准；
+  改版式先改此基准并同步 SKILL.md「样式基准」节，改完必须跑自检）：
+    正文   17px / 行高 31px / rgba(0,0,0,0.9) / 段间距 24px
+    小标题 20px / #2B77BF / font-weight:500 / 居中 / 下间距 12px
+    提示块 白字 #FFFFFF / 底 #6BA0D2 / 内边距 14px 18px
+    小抄块 深字 rgba(0,0,0,0.9) / 底 #E8F1FA / 内边距 14px 18px（v3.1 新增）
+    图注   14px / rgba(0,0,0,0.3) / 居中
+    图片   宽 100% / 圆角 6px / 上下间距 17px
+    尾部   来源/互动/栏目说明：17px / 蓝字 #2B77BF
+    签名+三连行 = 尾部行样式；固定块逐字保留（v3.1 新增）
+    重点   <strong style="font-weight:500;">（不换色）
+  硬性规则（过微信「内容结构检测」；改完必须跑 scripts/wechat_struct_check.py）：
+    1. 行高一律 px，且同元素必须有显式 font-size；2. 不写 font-family；
+    3. text-align 只用 left/center/right；4. 样式全内联；图宽 ≤1080、单张 ≤2MB；
+    5. 图地址用 jsdelivr：https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/...
+  ============================================================ -->
+<div id="article" style="max-width:700px;margin:0 auto;background:#ffffff;padding:36px 40px;">
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">你花大几千买了台带独显的笔记本，显存 8GB。想在自个儿电脑上跑个像样点的大模型，一看模型文件：二三十个 G 起步。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">差的那些从哪来？</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">这周 GitHub 上有个项目给了个新答案：显卡装不下的，让内存和硬盘来装。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">它叫 <strong style="font-weight:500;">Magnitude</strong>，2 万星，Apache-2.0 开源。你可以把它当成「跑大模型的发动机」，这类东西叫「推理引擎」。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">在我自己每周统计的那份热度榜上，它一周涨了 8,325 星，排第 3（不是 GitHub 官方榜）。</p>
+  <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261216-magnitude/fig1-home.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
+  <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">官网首页实截（2026-12-16）：标题那句「Run powerful open models on the hardware you already own」，就是它的主张</p>
+  <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">「把模型拆开」是怎么回事</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">现在的大模型，很多是「专家混合」（MoE）的：模型里塞着几百个小专家，每吐一个字，只叫醒其中几个。官方说，大约 5%。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">Magnitude 就顺着这个结构做文章：最常用的专家放显卡显存，下一批放内存，剩下的全放硬盘（SSD）。每吐一个字之前，它先猜下一步会用到哪些专家，提前从硬盘搬到内存、再搬到显存。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">打个比方：显卡是你的书桌，只摆手头常用的几本；内存是书架，硬盘是储藏室。它提前知道你要翻哪本，先跑去拿。</p>
+  <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261216-magnitude/fig4-tier-card.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
+  <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">自制示意：模型按「常用程度」拆三层，显卡装最常用的那批，内存装下一批，剩下的放硬盘（据官方 FAQ 绘制）</p>
+  <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">官方给的速度</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">官方 benchmark 页给了组自己测的数字（v0.3.20，12 月 7 日；口径是 2-bit、4k 提示词、开投机解码）：</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">· Qwen4 35B-A3B（350 亿参数，每次只叫醒 30 亿）：一张 12GB 的 RTX 3060 ＋ 32GB 内存，每秒 77 字；换成 RTX 5090，每秒 710 字。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">· DeepSeek V4.1 Flash（5,520 亿参数，每次叫醒 160 亿）：一台 128GB 内存的 DGX Spark，每秒 46 字。这个模型在硬盘上要占 249GB。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">这些是官方自测的数据。换台机器、换个模型，不一定有这个速度。</p>
+  <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261216-magnitude/fig2-bench.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
+  <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">官方 benchmark 页实截（2026-12-16）：Qwen4 35B-A3B 这一块，12GB 的 RTX 3060 跑出每秒 77 字（来源：magnitude.dev/benchmarks）</p>
+  <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">顺手还做了些事</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">· 按你的芯片，把计算内核现场编译优化一遍；</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">· 给主模型配一个「打草稿」的小模型：小模型先猜一串，大模型再核对（官方叫投机解码）；</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">· 为「几个 AI 助手同时用」做了设计：内存随用随放，多个请求共享同一段前缀缓存；</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">· 一键接上你已经在用的 AI 助手：Pi、OpenCode、Hermes、Codex、Claude Code、Cline、Oh My Pi、OpenClaw；别的走 OpenAI 兼容接口；</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">· 你电脑里用 Ollama、LM Studio、llama.cpp 下好的 GGUF 模型，它能直接找到，不用重下。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">看到「一键接 Hermes」这句，我多看了两眼。官方文档还专门有一页讲怎么接：Connections 里点 Hermes，复制它给的那行命令，在终端里跑 hermes --provider custom:magnitude --model MODEL_ID。</p>
+  <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261216-magnitude/fig3-ecosystem.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
+  <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">官方图：左边是你现有的 AI 助手（Hermes 在列），右边是 Magnitude 把本地模型接过去（来源：仓库 docs/ecosystem-light.png）</p>
+  <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">数字</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">仓库 2026 年 6 月 12 日建，到今天半年出头。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">20,931 星、1,729 个 fork（12-16 21:55 实取）；128 个 Release，最新 0.3.34（北京时间 12-16 06:23）；92 个 issue、16 个 PR 还开着；128 个版本的安装包，加起来被下载了 991,397 次。</p>
+  <img src="https://cdn.jsdelivr.net/gh/zhaoyanan-pixe/wechat-assets@main/articles/20261216-magnitude/fig5-data.png" alt="" style="width:100%;border-radius:6px;display:block;margin:17px 0 8px;">
+  <p style="margin:0 0 24px;font-size:14px;color:rgba(0,0,0,0.3);line-height:25px;text-align:center;">据 GitHub API 与官网数据自制（2026-12-16 21:55 实取）；「一周新增」为本号周榜口径</p>
+  <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">三盆冷水</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">第一，它不是「什么模型都能跑」。官方只支持几个家族：Qwen 3.5–4、Gemma 4、LFM 2.5/3、Nemotron 3/3.5、Muse Glimmer、Inkling 2、DeepSeek V4.1、GLM-5.3 Flash。官方说，每加一个家族都要单独写内核。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">第二，「快」是官方自己测的。条件是 2-bit 量化、4k 提示词、开投机解码。量化砍得越狠，模型越「轻」，离原版也越远；上下文装不下时，它会自动缩到装得下的那个档，最低 32K。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">第三，门槛在硬盘和显卡。模型从几十 GB 到 249GB 不等，官方 benchmark 里的机器 SSD 都是 PCIe 4.0 起；NVIDIA 要 RTX 30 系（Ampere）及更新，AMD 和 Intel 走 Vulkan，没有独显、纯 CPU 也能跑，就是慢。半年 128 个版本，也说明它还在高频迭代。</p>
+  <p style="margin:0 0 12px;font-size:20px;font-weight:500;color:#2B77BF;line-height:36px;text-align:center;">最后</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">以前说「本地跑大模型」，潜台词是「模型得小到塞进显卡」。Magnitude 换了一条路：模型不动，给电脑加个书架，缺哪本现取。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);line-height:31px;">这条路能走多远，要看硬盘够不够快。但至少今天，一台没有旗舰显卡的电脑，也能跑几百亿参数的大模型了。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:rgba(0,0,0,0.9);background-color:#E8F1FA;line-height:31px;padding:14px 18px;"><strong style="font-weight:500;color:#22619F;">🧰 上手小抄</strong><br>① 装：去 magnitude.dev 下安装包（Mac / Windows / Linux）；Windows 也能开 PowerShell 跑 irm https://magnitude.dev/install.ps1 | iex 装命令行版<br>② 先试：打开后它先测你的电脑、推荐三个跑得动的模型 → 下载一个 → 在 Connections 里点 Hermes / Codex 等一键连接<br>③ 提醒：先看硬盘剩多少（模型几十到两百多 GB）；Windows 上 NVIDIA 要 RTX 30 系及更新的显卡</p>
+  <p style="margin:0 0 24px;font-size:17px;color:#2B77BF;line-height:31px;">项目地址：github.com/magnitudedev/magnitude（Apache-2.0）</p>
+  <p style="margin:0 0 24px;font-size:17px;color:#2B77BF;line-height:31px;">数据与素材来源：GitHub API 2026-12-16 21:55 实取 20,931 星 / 1,729 fork / 128 个 Release（最新 0.3.34，北京时间 2026-12-16 06:23）/ 92 个 issue、16 个 PR 开着（搜索接口分取）/ 建仓 2026-06-12（UTC）；下载量 991,397 为 128 个 Release 全部资产 download_count 合计（21:52 取）。「一周 +8,325 星、周榜第 3」为本号周榜（小哨 12-13 统计，非 GitHub 官方榜单）。速度数字引自官方 benchmark 页（v0.3.20，2026-12-07；口径 2-bit、4k prompt、开投机解码）；支持的模型家族、硬件要求、上下文下限、模型大小引自官方文档 docs.magnitude.dev 与官网 models 页。fig1、fig2 为官网实截；fig3 为官方 ecosystem 图；fig4 据官方 FAQ 自制；fig5 据 GitHub 数据自制。</p>
+  <p style="margin:0 0 24px;font-size:17px;color:#2B77BF;line-height:31px;">你最想让本地模型帮你干什么？评论区聊聊。</p>
+  <p style="margin:0;font-size:17px;color:#2B77BF;line-height:31px;">每天挑一个值得看的开源项目，讲清楚它能干什么、坑在哪。</p>
+  <p style="margin:24px 0 0;font-size:17px;color:#2B77BF;line-height:31px;">我是青芽，每天帮你把 GitHub 和外网的好东西淘回来。我们下期见～</p>
+  <p style="margin:8px 0 0;font-size:17px;color:#2B77BF;line-height:31px;">觉得有用：点个赞、在看，转发给需要的朋友；想第一时间收到推送，可以加个星标⭐</p>
+</div>
+
+<script>
+/* ===== 净化复制机制（不要删改；改完必须重跑 wechat_struct_check.py） ===== */
+(function(){
+  var BLOCKS = ['p','div','section','h1','h2','h3','h4','h5','h6','li','td'];
+  var DROP_PROPS = ['font-family','box-sizing','orphans','widows','text-indent','word-spacing','-webkit-text-stroke','-webkit-text-size-adjust','white-space'];
+
+  function sanitizeStyle(styleText){
+    var keep = [];
+    styleText.split(';').forEach(function(part){
+      var i = part.indexOf(':');
+      if(i < 0) return;
+      var k = part.slice(0, i).trim().toLowerCase();
+      var v = part.slice(i + 1).trim();
+      if(!k || !v) return;
+      if(DROP_PROPS.indexOf(k) >= 0) return;
+      if(k === 'text-align' && /^(start|end)$/i.test(v)) v = 'left';
+      keep.push(k + ':' + v);
+    });
+    return keep.join(';');
+  }
+
+  window.__buildClean = function(){
+    var src = document.getElementById('article').cloneNode(true);
+
+    /* 1) 块级元素的直接文本子节点 → 包 <span leaf>（官方期望结构，绕开叠字误判分支） */
+    var all = [src].concat(Array.prototype.slice.call(src.querySelectorAll('*')));
+    all.forEach(function(el){
+      if(BLOCKS.indexOf(el.tagName.toLowerCase()) < 0) return;
+      var kids = Array.prototype.slice.call(el.childNodes);
+      kids.forEach(function(n){
+        if(n.nodeType === 3 && n.textContent.trim().length){
+          var sp = document.createElement('span');
+          sp.setAttribute('leaf', '');
+          n.parentNode.insertBefore(sp, n);
+          sp.appendChild(n);
+        }
+      });
+    });
+
+    /* 2) 净化：去 id/class/data-*，过滤敏感样式属性 */
+    all.forEach(function(el){
+      if(!el.removeAttribute) return;
+      el.removeAttribute('id');
+      el.removeAttribute('class');
+      Array.prototype.slice.call(el.attributes).forEach(function(a){
+        if(a.name.indexOf('data-') === 0 || a.name === 'draggable') el.removeAttribute(a.name);
+      });
+      var st = el.getAttribute('style');
+      if(st){
+        var s2 = sanitizeStyle(st);
+        if(s2) el.setAttribute('style', s2); else el.removeAttribute('style');
+      }
+    });
+
+    return src.innerHTML;
+  };
+
+  /* copy 事件接管：任何复制（Ctrl+A/C、按钮、右键）都输出净化版 HTML */
+  document.addEventListener('copy', function(e){
+    try{
+      var html = window.__buildClean();
+      if(e.clipboardData){
+        e.clipboardData.setData('text/html', html);
+        e.clipboardData.setData('text/plain', document.getElementById('article').innerText);
+        e.preventDefault();
+      }
+    }catch(err){ /* 出错则退回浏览器默认复制 */ }
+  });
+
+  document.getElementById('btnCopy').addEventListener('click', function(){
+    var art = document.getElementById('article');
+    var r = document.createRange();
+    r.selectNodeContents(art);
+    var s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+    try{ document.execCommand('copy'); }catch(e){}
+    var btn = document.getElementById('btnCopy');
+    btn.textContent = '✅ 已复制！去后台粘贴吧';
+    setTimeout(function(){ btn.textContent = '📋 一键复制全文'; }, 4000);
+  });
+})();
+</script>
+</body>
+</html>
